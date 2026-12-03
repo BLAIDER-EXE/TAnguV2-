@@ -1,0 +1,28 @@
+name: Build TanguV2 JAR
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Build Mod with Gradle
+        run: gradle build --no-daemon
+
+      - name: Upload Built JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: TanguV2-Fabric-JAR
+          path: build/libs/*.jar
