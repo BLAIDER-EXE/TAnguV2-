@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tanguv2",
+  "version": "2.0.0",
+  "name": "TANGU V2",
+  "description": "TANGU V2 Minecraft Mode Menu with Player Coords Finder & Keybind Recorder",
+  "authors": ["BLAIDER"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.blaider.tanguv2.TanguV2Mod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21.0",
+    "java": ">=21"
+  }
+}
